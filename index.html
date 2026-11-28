@@ -1,0 +1,374 @@
+<title>Circuito de Memoria Artigas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Concepto: folleto de cinco caras. En escritorio se ven tres caras a la vez y se pasan con flechas;
+   en el celular se desliza cara por cara. Identidad azul y blanco de la Red Nacional de Sitios de Memoria. Gris para donde el Estado violó derechos, color para donde se resistió. */
+:root {
+  --bg: #E7EDF6;
+  --paper: #FFFFFF;
+  --ink: #14233A;
+  --muted: #4A5B73;
+  --line: #CBD7E8;
+  --blue: #064488;
+  --on-blue: #FFFFFF;
+  --sky: #9CC3F5;
+  --slate: #4B5563;
+  --on-slate: #FFFFFF;
+  --cover: #064488;
+  --cover-ink: #FFFFFF;
+  --shadow: rgba(10, 30, 60, .18);
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08121F; --paper: #0F1D30; --ink: #E8F0FB; --muted: #9FB2CC; --line: #223652;
+    --blue: #7FB0F2; --on-blue: #06223F; --slate: #98A3B5; --on-slate: #10151C; --cover: #064488; --shadow: rgba(0, 0, 0, .55); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08121F; --paper: #0F1D30; --ink: #E8F0FB; --muted: #9FB2CC; --line: #223652;
+    --blue: #7FB0F2; --on-blue: #06223F; --slate: #98A3B5; --on-slate: #10151C; --cover: #064488; --shadow: rgba(0, 0, 0, .55); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1240px; margin: 0 auto; }
+.hint { display: none; }
+
+/* ---------- Folleto ---------- */
+.fold {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; box-shadow: 0 18px 40px -22px var(--shadow);
+}
+.fold::-webkit-scrollbar { display: none; }
+.panel {
+  position: relative; flex: 0 0 calc(100% / 3); scroll-snap-align: start; min-width: 0;
+  background: var(--paper); padding: 38px 32px 32px; min-height: 720px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.panel + .panel::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 26px; pointer-events: none;
+  background: linear-gradient(90deg, var(--shadow), transparent);
+}
+.panel.cover { background: var(--cover); color: var(--cover-ink); }
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+.panel p { margin: 0; }
+.eyebrow {
+  font-family: var(--font-display); font-weight: 700; font-size: .78rem; letter-spacing: .14em;
+  text-transform: uppercase; margin: 0; color: var(--muted);
+}
+.panel.cover .eyebrow { color: var(--sky); }
+.panel h2 { font-weight: 800; font-size: 1.7rem; line-height: 1.05; color: var(--blue); }
+
+/* Portada */
+.logos {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  background: #fff; border-radius: 6px; padding: 10px 14px; min-height: 76px;
+}
+.logo { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; min-height: 54px; }
+.logo img { max-height: 54px; max-width: 100%; width: auto; height: auto; display: block; }
+.logo.missing::after {
+  content: attr(data-name); color: #4F625E; font-size: .72rem; font-weight: 700; text-align: center;
+  line-height: 1.2; border: 1px dashed #9DB1AC; border-radius: 4px; padding: 6px 8px; width: 100%;
+}
+.cover h1 {
+  font-weight: 900; font-size: clamp(2.4rem, 4vw, 3.3rem); line-height: .96; letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.cover h1 span { display: block; color: var(--sky); }
+.rule { height: 6px; width: 72px; background: var(--sky); border: 0; margin: 0; }
+.lede { font-size: 1.1rem; max-width: 34ch; }
+.facts { margin: auto 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; padding: 0; list-style: none; }
+.facts li { border-top: 2px solid rgba(255, 255, 255, .4); padding-top: 8px; font-size: .9rem; }
+.facts b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; line-height: 1; color: var(--sky); }
+.signature { font-size: .9rem; opacity: .92; }
+.signature strong { font-family: var(--font-display); letter-spacing: .02em; }
+
+/* Cara 2: texto */
+.prose { display: flex; flex-direction: column; gap: 14px; }
+.prose h3 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 4px; }
+.prose p { font-size: 1rem; }
+.law {
+  margin-top: auto; border-left: 6px solid var(--blue); padding: 10px 0 10px 16px; font-size: .95rem;
+}
+.law b { font-family: var(--font-display); font-weight: 800; }
+
+/* Caras 3 y 4: imágenes */
+.sub { color: var(--muted); font-size: .95rem; margin-top: -8px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
+.card { margin: 0; min-width: 0; }
+.ph { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--line); }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph .num {
+  position: absolute; left: 6px; top: 6px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px;
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: .85rem;
+  background: var(--slate); color: var(--on-slate); box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+.res .num { background: var(--blue); color: var(--on-blue); }
+.det .ph img { filter: grayscale(1) contrast(1.05); }
+.ph.missing {
+  background: repeating-linear-gradient(135deg, var(--line) 0 10px, transparent 10px 20px);
+  display: grid; place-items: center;
+}
+.ph.missing::after {
+  content: attr(data-file); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; font-weight: 700;
+  background: var(--paper); color: var(--muted); padding: 3px 8px; border-radius: 3px;
+}
+.card figcaption { margin-top: 6px; line-height: 1.25; }
+.card strong { display: block; font-weight: 700; font-size: .95rem; }
+.card small { color: var(--muted); font-size: .82rem; }
+
+/* Contraportada */
+.block h3 { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; margin-bottom: 8px; }
+.social { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.social li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; align-items: baseline; border-bottom: 1px dashed var(--line); padding-bottom: 8px; }
+.social span { color: var(--muted); font-size: .9rem; }
+.social b, .social a { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--blue); text-decoration: none; overflow-wrap: anywhere; }
+.social a:hover { text-decoration: underline; }
+.support { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.support li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: .84rem; }
+.mini { font-size: .92rem; }
+.mini b { font-family: var(--font-display); font-weight: 800; color: var(--blue); }
+.mapbox { display: flex; gap: 16px; align-items: center; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+.mapbox[hidden] { display: none; }
+.qr { background: #fff; padding: 8px; border-radius: 4px; line-height: 0; flex: none; }
+.mapbox a { color: var(--blue); font-weight: 700; overflow-wrap: anywhere; }
+.back-sign { margin-top: auto; font-size: .85rem; color: var(--muted); }
+.mapbox:not([hidden]) ~ .back-sign { margin-top: 0; }
+
+/* Navegación */
+.nav { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 14px; }
+.nav button.arrow {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--blue); background: transparent;
+  color: var(--blue); font-size: 1.2rem; font-weight: 800; cursor: pointer;
+}
+.nav button.arrow:disabled { opacity: .3; cursor: default; }
+.dots { display: none; gap: 10px; }
+.dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: transparent; padding: 0; }
+.dots button[aria-current="true"] { background: var(--blue); border-color: var(--blue); width: 28px; border-radius: 6px; }
+a:focus-visible, button:focus-visible, .fold:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 900px) {
+  body { padding-block: 14px 24px; }
+  .hint { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+  .fold { gap: 12px; box-shadow: none; }
+  .panel { flex: 0 0 90%; scroll-snap-align: center; min-height: 0; border-radius: 6px; padding: 28px 20px 24px; }
+  .panel + .panel::before { display: none; }
+  .cover h1 { font-size: clamp(2.2rem, 11vw, 3.1rem); }
+  .nav button.arrow { display: none; }
+  .dots { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { .fold { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <p class="hint"><span>Deslizá para pasar de cara</span><span aria-hidden="true">←  →</span></p>
+
+  <main class="fold" id="fold" tabindex="0" aria-label="Folleto del Circuito de Memoria de Artigas">
+
+    <!-- CARA 1: portada -->
+    <section class="panel cover" data-label="Portada" aria-label="Portada">
+      <div class="logos">
+        <span class="logo" data-name="Grupo pro Sitios de Memoria Artigas"><img src="logo1.png" alt="Logo del Grupo pro Sitios de Memoria Artigas"></span>
+        <span class="logo" data-name="Red Nacional de Sitios de Memoria"><img src="logo2.png" alt="Logo de la Red Nacional de Sitios de Memoria"></span>
+      </div>
+      <p class="eyebrow">Ley 19.641 · Sitios de Memoria</p>
+      <h1>Circuito de Memoria <span>Ciudad de Artigas</span></h1>
+      <hr class="rule">
+      <p class="lede">Diez señales en la ciudad para saber dónde se detuvo y se torturó, dónde se resistió y dónde hoy se recuerda.</p>
+      <ul class="facts">
+        <li><b>4</b>lugares de detención, tortura y reclusión</li>
+        <li><b>3</b>lugares de resistencia</li>
+        <li><b>2</b>placas de homenaje ya instaladas</li>
+        <li><b>1</b>señal general en la Plaza Artigas</li>
+      </ul>
+      <p class="signature"><strong>Grupo pro Sitios de Memoria</strong><br>Artigas, Uruguay</p>
+    </section>
+
+    <!-- CARA 2: qué es el Circuito -->
+    <section class="panel" data-label="Qué es el Circuito" aria-label="Qué es el Circuito">
+      <div>
+        <h2>Qué es el Circuito de Memoria</h2>
+      </div>
+      <div class="prose">
+        <p>El Circuito es un recorrido de diez señales por la ciudad de Artigas. Marca los lugares donde, entre 1968 y 1985, el Estado detuvo y torturó a personas por motivos políticos, ideológicos o gremiales, y también los lugares donde otras personas resistieron y donde hoy se las recuerda.</p>
+        <div>
+          <h3>Por qué importa</h3>
+          <p>Esos lugares siguen formando parte de la vida cotidiana: una jefatura de policía, un cuartel, una farmacia, un sindicato, una plaza. Señalarlos permite que la comunidad, y sobre todo las nuevas generaciones, sepan lo que ocurrió allí, y que el silencio no se convierta en impunidad.</p>
+        </div>
+        <div>
+          <h3>El marco legal</h3>
+          <p>La Ley 19.641, de 2018, creó los Sitios de Memoria Histórica del pasado reciente: espacios donde se violaron derechos humanos y donde hubo resistencia y lucha por la democracia, entre el 13 de junio de 1968 y el 28 de febrero de 1985. Los declara la Comisión Nacional Honoraria de Sitios de Memoria.</p>
+        </div>
+      </div>
+      <p class="law"><b>La Red Nacional de Sitios de Memoria</b>, que la propia ley reconoce, acompaña la solicitud de declaración del Circuito de Artigas.</p>
+    </section>
+
+    <!-- CARA 3: detención, tortura y reclusión (en gris) -->
+    <section class="panel det" data-label="Detención y tortura" aria-label="Lugares de detención, tortura y reclusión">
+      <div>
+        <h2>Donde se detuvo y se torturó</h2>
+      </div>
+      <p class="sub">Lugares de detención, tortura y reclusión.</p>
+      <div class="cards">
+        <figure class="card"><div class="ph" data-file="imagen1.jpg"><img src="imagen1.jpg" alt="Edificio Gral. Eugenio Garzón"><span class="num">1</span></div>
+          <figcaption><strong>Edificio Garzón</strong><small>Jefatura de Policía y ex Batallón N.º 9</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen2.jpg"><img src="imagen2.jpg" alt="Regimiento Guayabos de Caballería N.º 10"><span class="num">2</span></div>
+          <figcaption><strong>Regimiento Guayabos</strong><small>El Pedregal</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen3.jpg"><img src="imagen3.jpg" alt="Local Chiflero de la Asociación Agropecuaria"><span class="num">3</span></div>
+          <figcaption><strong>Local Chiflero</strong><small>Asociación Agropecuaria</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen4.jpg"><img src="imagen4.jpg" alt="Ex Hogar Femenino del Consejo del Niño"><span class="num">4</span></div>
+          <figcaption><strong>Ex Hogar Femenino</strong><small>Consejo del Niño · Berreta 400</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- CARA 4: resistencia, homenaje y punto de partida (en color) -->
+    <section class="panel res" data-label="Resistencia y memoria" aria-label="Lugares de resistencia y homenaje">
+      <div>
+        <h2>Donde se resistió y se recuerda</h2>
+      </div>
+      <p class="sub">Resistencia, homenaje y punto de partida del Circuito.</p>
+      <div class="cards">
+        <figure class="card"><div class="ph" data-file="imagen5.jpg"><img src="imagen5.jpg" alt="Local sindical de AEBU"><span class="num">5</span></div>
+          <figcaption><strong>Local de AEBU</strong><small>Resistencia · Berreta 536</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen6.jpg"><img src="imagen6.jpg" alt="Parroquia Sagrado Corazón de Jesús"><span class="num">6</span></div>
+          <figcaption><strong>Parroquia Sagrado Corazón</strong><small>Resistencia</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen7.jpg"><img src="imagen7.jpg" alt="Ex casa de la Familia Ayala"><span class="num">7</span></div>
+          <figcaption><strong>Casa de la Familia Ayala</strong><small>Resistencia · Gral. Garzón 212</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen8.jpg"><img src="imagen8.jpg" alt="Placa de homenaje a Héctor Daniel Brum"><span class="num">8</span></div>
+          <figcaption><strong>Placa a Daniel Brum</strong><small>Homenaje · Plaza Batlle y Ordóñez</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen9.jpg"><img src="imagen9.jpg" alt="Placa de homenaje a Marisa Corbo"><span class="num">9</span></div>
+          <figcaption><strong>Placa a Marisa Corbo</strong><small>Homenaje · Plaza Batlle y Ordóñez</small></figcaption></figure>
+        <figure class="card"><div class="ph" data-file="imagen10.jpg"><img src="imagen10.jpg" alt="Plaza Artigas"><span class="num">10</span></div>
+          <figcaption><strong>Plaza Artigas</strong><small>Punto de partida del Circuito</small></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- CARA 5: contraportada -->
+    <section class="panel" data-label="Contacto" aria-label="Contraportada">
+      <div>
+        <h2>Seguí el Circuito</h2>
+      </div>
+      <div class="block">
+        <h3>Redes</h3>
+        <ul class="social">
+          <li><span>Instagram</span><b id="ig">@prositiosartigas</b></li>
+          <li><span>Facebook</span><b id="fb">@prositiosartigas</b></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h3>Con el apoyo de</h3>
+        <ul class="support">
+          <li>Intersocial de Artigas</li>
+          <li>Comisión por la Memoria de los Fusilados de Soca</li>
+          <li>Red Nacional de Sitios de Memoria</li>
+          <li>AEBU</li>
+        </ul>
+      </div>
+      <div class="block mini">
+        <h3>Pedagogía de la memoria</h3>
+        <p><b>Cada cosa con su nombre</b>: talleres, conversatorios, exposiciones y una biblioteca en el local de AEBU, para estudiantes, docentes y público en general.</p>
+      </div>
+
+      <!-- Aparece solo cuando LINKS.mapa tiene una dirección -->
+      <div class="mapbox" id="mapbox" hidden>
+        <div class="qr" id="qr"></div>
+        <div>
+          <strong>Mapa interactivo</strong><br>
+          Escaneá el código para recorrer el Circuito en el celular.<br>
+          <a id="maplink" href="#" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <p class="back-sign">Grupo pro Sitios de Memoria · Artigas, Uruguay</p>
+    </section>
+  </main>
+
+  <div class="nav">
+    <button type="button" class="arrow" id="prev" aria-label="Cara anterior">←</button>
+    <div class="dots" id="dots" role="tablist" aria-label="Caras del folleto"></div>
+    <button type="button" class="arrow" id="next" aria-label="Cara siguiente">→</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // Direcciones opcionales. Dejalas vacías hasta tenerlas: lo que queda vacío no se muestra como enlace.
+  var LINKS = {
+    instagram: "",  // ej. "https://www.instagram.com/prositiosartigas"
+    facebook: "",   // ej. "https://www.facebook.com/prositiosartigas"
+    mapa: ""        // dirección de la página del mapa interactivo (activa el código QR)
+  };
+
+  (function () {
+    var fold = document.getElementById("fold");
+    var panels = Array.prototype.slice.call(fold.children);
+    var dotsBox = document.getElementById("dots");
+    var prev = document.getElementById("prev"), next = document.getElementById("next");
+    var mobile = function () { return window.matchMedia("(max-width: 900px)").matches; };
+
+    /* Imágenes y logos que todavía no están en el repositorio: muestran el nombre de archivo esperado */
+    function markMissing(img) {
+      var host = img.closest(".ph, .logo");
+      if (host) host.classList.add("missing");
+      img.style.display = "none";
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".ph img, .logo img"), function (img) {
+      if (img.complete && img.naturalWidth === 0) markMissing(img);
+      else img.addEventListener("error", function () { markMissing(img); });
+    });
+
+    /* Enlaces de redes */
+    [["ig", "instagram"], ["fb", "facebook"]].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      if (LINKS[p[1]]) {
+        var a = document.createElement("a");
+        a.href = LINKS[p[1]]; a.target = "_blank"; a.rel = "noopener"; a.textContent = el.textContent;
+        el.replaceWith(a);
+      }
+    });
+
+    /* Mapa interactivo con QR */
+    if (LINKS.mapa) {
+      document.getElementById("mapbox").hidden = false;
+      var l = document.getElementById("maplink");
+      l.href = LINKS.mapa; l.textContent = LINKS.mapa.replace(/^https?:\/\//, "");
+      if (window.QRCode) new QRCode(document.getElementById("qr"), { text: LINKS.mapa, width: 104, height: 104, correctLevel: QRCode.CorrectLevel.M });
+    }
+
+    /* Navegación */
+    var dots = panels.map(function (p, k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-label", p.getAttribute("data-label"));
+      b.addEventListener("click", function () {
+        fold.scrollTo({ left: p.offsetLeft - (mobile() ? (fold.clientWidth - p.offsetWidth) / 2 : 0), behavior: "smooth" });
+      });
+      dotsBox.appendChild(b);
+      return b;
+    });
+    function paint() {
+      var w = fold.clientWidth, best = 0, d = 1e9;
+      panels.forEach(function (p, i) {
+        var c = Math.abs(p.offsetLeft + p.offsetWidth / 2 - fold.scrollLeft - w / 2);
+        if (c < d) { d = c; best = i; }
+      });
+      dots.forEach(function (b, k) { b.setAttribute("aria-current", k === best ? "true" : "false"); });
+      prev.disabled = fold.scrollLeft <= 2;
+      next.disabled = fold.scrollLeft >= fold.scrollWidth - fold.clientWidth - 2;
+    }
+    fold.addEventListener("scroll", function () { window.requestAnimationFrame(paint); }, { passive: true });
+    window.addEventListener("resize", paint);
+    prev.addEventListener("click", function () { fold.scrollBy({ left: -panels[0].offsetWidth, behavior: "smooth" }); });
+    next.addEventListener("click", function () { fold.scrollBy({ left: panels[0].offsetWidth, behavior: "smooth" }); });
+    paint();
+  })();
+</script>
